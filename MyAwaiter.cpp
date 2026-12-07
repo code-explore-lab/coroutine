@@ -20,8 +20,19 @@ struct Task {
       (void)h; // 消除 unused 参数警告
       std::cout << "await_suspend\n";
       // 这里没有 resume，协程挂住
+      h.resume(); // 立即恢复协程
     }
     void await_resume() const noexcept { std::cout << "await_resume\n"; }
+  };
+  struct AsyncAwaiter {
+    bool await_ready() const noexcept { return false; }
+
+    void await_suspend(std::coroutine_handle<> h) const {
+      // 注册异步操作
+      // 操作完成后恢复 h
+    }
+
+    int await_resume() const noexcept { return 42; }
   };
 };
 
@@ -30,9 +41,13 @@ Task foo() {
   co_await Task::MyAwaiter{};
   std::cout << "B\n";
 }
+Task foo1() {
+  int result = co_await Task::AsyncAwaiter{};
 
+  std::cout << result << '\n';
+}
 int main() {
   std::cout << "main start\n";
-  foo();
+  foo1();
   std::cout << "main end\n";
 }
