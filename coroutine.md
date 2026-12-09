@@ -163,3 +163,65 @@ awaiter.await_resume();
 ```
 
 ![co_await](assets/co_await.png)
+
+## 协程类型
+
+> Task<T>：表示一个异步任务，可以返回一个结果。
+> Generator<T>：表示一个生成器，可以逐个产生数据。
+
+![Task vs Generator](assets/task_generator.png)
+
+- C++20 协程只是挂起 / 恢复语法；你要自己实现：
+
+```txt
+- `task<T>`：持有 coroutine_handle，RAII 销毁；
+- `when_all`：等待一组协程全部完成；
+- `async_scope`：收集 spawn 出来的子任务，析构时等待全部完成。
+```
+
+## 结构化并发
+
+- **结构化并发是一层库约定（scope + join + 异常）**。
+  > 子任务在父作用域内 spawn
+  > 父离开 scope 前隐式 join 全部子任务；
+  > 任意子任务异常可以向上传播，不会静默丢异常。
+
+## co_await ts... 展开是什么
+
+- 协程函数里 `co_return val`：把值交给这个 `task<int>` 的 `promise_type`。
+
+```
+auto tup = std::tuple{co_await ts...};
+```
+
+参数包展开之后等价于：
+
+```
+auto v1 = co_await ts1;
+auto v2 = co_await ts2;
+auto v3 = co_await ts3;
+auto tup = std::tuple{v1, v2, v3};
+```
+
+执行顺序：
+
+- 先 `co_await ts1`：挂起，等 ts1 全部跑完、返回结果，才继续往下
+- 再 `co_await ts2`
+- 再 `co_await ts3`
+
+## 为什么和 `scope.spawn` 不一样
+
+`scope.spawn` 的语义：
+
+> 把子任务立刻交给调度器入队，父协程继续往下走；父 scope 析构的时候统一等全部子任务结束。
+
+流程：
+
+```
+async_scope scope;
+scope.spawn(taskA);
+scope.spawn(taskB);
+scope.spawn(taskC);
+// 到这里 A/B/C 都已经在调度队列里并发跑了
+// scope 离开作用域自动等待全部完成
+```

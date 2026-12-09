@@ -1,0 +1,10 @@
+# clangd 找不到 compile_commands.json 时，会退回 clang 的默认标准（本机是
+# -std=c++14），于是 <coroutine>、<asio.hpp> 全都解析不了，编辑器一片红、也跳不动。
+# 这里把标准、平台宏钉死，让编辑器和命令行保持一致。
+# 注意：-I 的相对路径是按「被编译文件所在目录」解析的，头文件路径放在下级目录的
+# .clangd 里更稳，不要在根目录写相对的 -I。
+CompileFlags:
+  Add:
+    - -std=c++20
+    - -DASIO_STANDALONE
+    - -D_WIN32_WINNT=0x0601

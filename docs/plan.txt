@@ -1,0 +1,48 @@
+阶段 1：协程基本机制
+- co_await、co_yield、co_return
+- Coroutine Frame
+- Promise Type
+- Coroutine Handle
+当前开始
+
+
+
+阶段 2：深入 co_await
+- Awaitable 和 Awaiter
+- await_ready()
+- await_suspend()
+- await_resume()
+- 协程挂起和恢复的完整过程
+
+
+
+阶段 3：自己实现协程类型
+- 实现 Task<T>
+- 实现 Generator<T>
+- 实现延迟执行
+- 实现异常传递和资源管理
+
+
+
+阶段 4：调度器与 Go 对比
+- C++ Thread Pool
+- Executor
+- 协程调度
+- Go 的 G-M-P 模型
+- 工作窃取与协程迁移
+
+
+
+阶段 5：异步 IO
+- Linux epoll
+- 非阻塞 Socket
+- C++20 协程封装网络 IO
+- 与 Go netpoll 对比
+
+
+
+阶段 6：工程实践
+- Boost.Asio 协程
+- C++ HTTP Server
+- 高并发连接管理
+- 性能分析和内存优化

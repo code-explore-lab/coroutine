@@ -1,3 +1,6 @@
 *.exe
 *.out
 .vscode/
+
+# clang++ -o coro_scope（无扩展名）生成的产物，*.exe 规则匹配不到
+/coro_scope
