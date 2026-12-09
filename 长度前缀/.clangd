@@ -1,0 +1,5 @@
+# 本目录的源码使用 vendored 的 standalone Asio 头文件。
+# 相对路径按「文件所在目录」解析，所以从本目录上跳一级即可。
+CompileFlags:
+  Add:
+    - -I../third_party/asio/include

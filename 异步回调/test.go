@@ -12,7 +12,7 @@ func main() {
 		log.Fatal("dial failed", err)
 	}
 	defer conn.Close()
-	msg := []byte("hello asio echo server")
+	msg := []byte("hello asio echo server asyc\n")
 	_, err = conn.Write(msg)
 	if err != nil {
 		if err != io.EOF {
