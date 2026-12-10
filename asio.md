@@ -35,3 +35,7 @@ Session 生命周期：
 
 注意 handler 捕获 shared_from_this()
 ```
+
+## 自定义协议
+
+- 长度前缀[len][pay] vs 输出到一块缓冲区， 循环读
